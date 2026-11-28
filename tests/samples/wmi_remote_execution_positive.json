@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1047 - Remote code execution via WMI",
+    "atomic_test": "T1047 Test #3 - WMI remote process creation via WmiPrvSE",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "CommandLine": "cmd.exe /c whoami > C:\\Temp\\output.txt",
+    "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

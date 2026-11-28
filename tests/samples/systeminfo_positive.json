@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1082 - System information discovery",
+    "atomic_test": "T1082 Test #1 - Run systeminfo.exe",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\systeminfo.exe",
+    "CommandLine": "systeminfo.exe",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

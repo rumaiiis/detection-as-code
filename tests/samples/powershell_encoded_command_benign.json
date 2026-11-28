@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign PowerShell execution without encoded command flags",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\Get-Updates.ps1",
+    "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

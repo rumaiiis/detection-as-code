@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1047 - WMIC process call create",
+    "atomic_test": "T1047 Test #1 - WMI Process Creation",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\wbem\\wmic.exe",
+    "CommandLine": "wmic.exe process call create \"C:\\Windows\\System32\\calc.exe\"",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

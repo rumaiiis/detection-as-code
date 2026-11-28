@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign Run key set by MSI installer",
+    "EventID": 13,
+    "Image": "C:\\Windows\\System32\\msiexec.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\SecurityHealth",
+    "Details": "C:\\Program Files\\Windows Defender\\MSASCuiL.exe",
+    "User": "SYSTEM",
+    "Computer": "YOURLAB-PC01"
+}

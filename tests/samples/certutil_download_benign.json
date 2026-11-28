@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign certutil usage for certificate verification",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "CommandLine": "certutil.exe -verify C:\\Certs\\server.cer",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1562.001 - Disable Windows Defender",
+    "atomic_test": "T1562.001 Test #1 - Disable Windows Defender real-time monitoring",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe Set-MpPreference -DisableRealtimeMonitoring $true",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

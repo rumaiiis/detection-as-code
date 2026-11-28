@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign mshta execution opening a local HTA application",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\notepad.exe",
+    "CommandLine": "notepad.exe C:\\Users\\admin\\Documents\\notes.txt",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

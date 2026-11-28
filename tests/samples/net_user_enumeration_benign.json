@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign net.exe usage for network share listing",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net.exe use",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

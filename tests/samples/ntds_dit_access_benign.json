@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign vssadmin list shadows command",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\vssadmin.exe",
+    "CommandLine": "vssadmin.exe list shadows",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-DC01"
+}

@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign explorer.exe child process from fodhelper",
+    "EventID": 1,
+    "Image": "C:\\Windows\\explorer.exe",
+    "CommandLine": "C:\\Windows\\explorer.exe",
+    "ParentImage": "C:\\Windows\\System32\\fodhelper.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

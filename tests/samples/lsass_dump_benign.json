@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign procdump usage for a non-sensitive process",
+    "EventID": 1,
+    "Image": "C:\\Tools\\procdump.exe",
+    "CommandLine": "procdump.exe -ma notepad.exe C:\\Temp\\notepad.dmp",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

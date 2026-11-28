@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign rundll32 usage for shell32",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\rundll32.exe",
+    "CommandLine": "rundll32.exe shell32.dll,Control_RunDLL intl.cpl,,0",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

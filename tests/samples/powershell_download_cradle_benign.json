@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign PowerShell script execution without download patterns",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -File C:\\Scripts\\Generate-Report.ps1 -OutputPath C:\\Reports",
+    "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1548.002 - UAC bypass via fodhelper",
+    "atomic_test": "T1548.002 Test #1 - Bypass UAC using Fodhelper",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "CommandLine": "cmd.exe /c whoami",
+    "ParentImage": "C:\\Windows\\System32\\fodhelper.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

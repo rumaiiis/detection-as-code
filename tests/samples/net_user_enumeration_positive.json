@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1087.001 - Local user enumeration via net.exe",
+    "atomic_test": "T1087.001 Test #1 - Enumerate local users with net user",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net.exe user",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1547.001 - Registry Run key persistence",
+    "atomic_test": "T1547.001 Test #1 - Reg key Run - cmd",
+    "EventID": 13,
+    "Image": "C:\\Windows\\System32\\reg.exe",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\SecurityUpdate",
+    "Details": "C:\\Temp\\malware.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

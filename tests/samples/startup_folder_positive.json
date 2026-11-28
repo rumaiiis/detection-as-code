@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1547.001 - Startup Folder shortcut drop",
+    "atomic_test": "T1547.001 Test #5 - Startup folder shortcut creation",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "CommandLine": "cmd.exe /c copy C:\\Temp\\backdoor.exe \"C:\\Users\\testuser\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\updater.exe\"",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

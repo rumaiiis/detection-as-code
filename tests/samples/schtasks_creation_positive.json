@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1053.005 - Scheduled Task Creation",
+    "atomic_test": "T1053.005 Test #1 - Schtasks /create persistence",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /create /tn \"Updater\" /tr \"C:\\Temp\\malware.exe\" /sc daily /st 09:00",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

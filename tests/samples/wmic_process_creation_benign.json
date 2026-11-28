@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign WMIC usage for system query",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\wbem\\wmic.exe",
+    "CommandLine": "wmic.exe os get caption,version",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

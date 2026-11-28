@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1003.003 - NTDS.dit copy via ntdsutil",
+    "atomic_test": "T1003.003 Test #1 - Create volume shadow copy for ntds.dit",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\vssadmin.exe",
+    "CommandLine": "vssadmin.exe create shadow /for=C:",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-DC01"
+}

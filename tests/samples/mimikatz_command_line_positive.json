@@ -1,0 +1,10 @@
+{
+    "_comment": "Atomic Red Team T1003.001 - Mimikatz sekurlsa command",
+    "atomic_test": "T1003.001 Test #6 - Mimikatz sekurlsa::logonpasswords",
+    "EventID": 1,
+    "Image": "C:\\Temp\\mimikatz.exe",
+    "CommandLine": "mimikatz.exe \"privilege::debug\" \"sekurlsa::logonpasswords\" exit",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\testuser",
+    "Computer": "YOURLAB-PC01"
+}

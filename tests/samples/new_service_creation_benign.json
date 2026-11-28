@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign sc.exe query command",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\sc.exe",
+    "CommandLine": "sc.exe query wuauserv",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "LAB\\admin",
+    "Computer": "YOURLAB-PC01"
+}

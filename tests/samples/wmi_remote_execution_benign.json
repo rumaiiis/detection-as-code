@@ -1,0 +1,9 @@
+{
+    "_comment": "Benign WmiPrvSE child process for WMI provider",
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\svchost.exe",
+    "CommandLine": "C:\\Windows\\System32\\svchost.exe -k LocalService",
+    "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+    "User": "SYSTEM",
+    "Computer": "YOURLAB-PC01"
+}
