@@ -1,0 +1,31 @@
+title: UAC Bypass via Fodhelper
+id: d6e7f8a9-b0c1-2345-defa-456789abcdef
+status: stable
+description: |
+    Detects User Account Control bypass using fodhelper.exe. This technique
+    modifies the ms-settings registry key to execute an arbitrary command
+    with elevated privileges when fodhelper.exe is launched, without
+    triggering the UAC consent prompt.
+references:
+    - https://attack.mitre.org/techniques/T1548/002/
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1548.002/T1548.002.md
+author: Detection-as-Code Project
+date: 2024/11/01
+modified: 2024/11/01
+tags:
+    - attack.privilege_escalation
+    - attack.defense_evasion
+    - attack.t1548.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\fodhelper.exe'
+    filter_expected:
+        Image|endswith:
+            - '\explorer.exe'
+    condition: selection and not filter_expected
+falsepositives:
+    - Unknown legitimate child processes of fodhelper.exe
+level: high

@@ -1,0 +1,33 @@
+title: Registry Run Key Modification for Persistence
+id: e5f6a7b8-c9d0-1234-efab-345678901234
+status: stable
+description: |
+    Detects modification of Windows registry Run and RunOnce keys, which cause
+    programs to execute each time a user logs on. This is one of the most
+    common persistence mechanisms used by malware and adversaries.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1547.001/T1547.001.md
+author: Detection-as-Code Project
+date: 2024/11/01
+modified: 2024/11/01
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_path:
+        TargetObject|contains:
+            - '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+            - '\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce'
+    filter_legitimate:
+        Image|endswith:
+            - '\msiexec.exe'
+            - '\setup.exe'
+    condition: selection_path and not filter_legitimate
+falsepositives:
+    - Legitimate software installations adding Run key entries
+    - System management tools
+level: medium

@@ -1,0 +1,36 @@
+title: Remote Execution via WMI Provider Host
+id: f8a9b0c1-d2e3-4567-fabc-6789abcdef01
+status: stable
+description: |
+    Detects suspicious child processes spawned by WmiPrvSE.exe, which
+    indicates remote WMI-based execution. Adversaries use WMI for lateral
+    movement because it leaves minimal forensic traces and abuses a
+    built-in Windows management framework.
+references:
+    - https://attack.mitre.org/techniques/T1047/
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1047/T1047.md
+author: Detection-as-Code Project
+date: 2024/11/01
+modified: 2024/11/01
+tags:
+    - attack.lateral_movement
+    - attack.execution
+    - attack.t1047
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith: '\WmiPrvSE.exe'
+    selection_suspicious_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+    condition: selection_parent and selection_suspicious_child
+falsepositives:
+    - Legitimate WMI-based management tools and SCCM
+level: high
