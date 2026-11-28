@@ -1,0 +1,17 @@
+# Core Sigma library
+pySigma==1.5.1
+
+# pySigma backends for multi-SIEM conversion
+pySigma-backend-microsoft365defender==0.3.2
+pySigma-backend-splunk==2.1.0
+pySigma-backend-elasticsearch==2.1.1
+
+# pySigma pipelines for field mapping
+pySigma-pipeline-sysmon==2.0.0
+pySigma-pipeline-windows==2.0.1
+
+# YAML parsing
+PyYAML==6.0.4
+
+# Testing
+pytest==8.3.4
