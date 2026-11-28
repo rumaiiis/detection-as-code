@@ -1,0 +1,127 @@
+# Mapping of Sigma rules to their test samples.
+#
+# Each entry maps a rule file (relative to repo root) to:
+#   positive: list of sample files that MUST trigger the rule
+#   negative: list of sample files that MUST NOT trigger the rule
+#
+# Sample files are relative to repo root.
+
+- rule: rules/execution/proc_creation_win_powershell_encoded_command.yml
+  positive:
+    - tests/samples/powershell_encoded_command_positive.json
+  negative:
+    - tests/samples/powershell_encoded_command_benign.json
+
+- rule: rules/execution/proc_creation_win_mshta_execution.yml
+  positive:
+    - tests/samples/mshta_execution_positive.json
+  negative:
+    - tests/samples/mshta_execution_benign.json
+
+- rule: rules/execution/proc_creation_win_wmic_process_creation.yml
+  positive:
+    - tests/samples/wmic_process_creation_positive.json
+  negative:
+    - tests/samples/wmic_process_creation_benign.json
+
+- rule: rules/execution/proc_creation_win_certutil_download.yml
+  positive:
+    - tests/samples/certutil_download_positive.json
+  negative:
+    - tests/samples/certutil_download_benign.json
+
+- rule: rules/persistence/proc_creation_win_schtasks_creation.yml
+  positive:
+    - tests/samples/schtasks_creation_positive.json
+  negative:
+    - tests/samples/schtasks_creation_benign.json
+
+- rule: rules/persistence/registry_win_run_key_persistence.yml
+  positive:
+    - tests/samples/registry_run_key_positive.json
+  negative:
+    - tests/samples/registry_run_key_benign.json
+
+- rule: rules/persistence/proc_creation_win_startup_folder_file_write.yml
+  positive:
+    - tests/samples/startup_folder_positive.json
+  negative:
+    - tests/samples/startup_folder_benign.json
+
+- rule: rules/persistence/proc_creation_win_new_service_creation.yml
+  positive:
+    - tests/samples/new_service_creation_positive.json
+  negative:
+    - tests/samples/new_service_creation_benign.json
+
+- rule: rules/defense_evasion/proc_creation_win_disabling_windows_defender.yml
+  positive:
+    - tests/samples/defender_disabled_positive.json
+  negative:
+    - tests/samples/defender_disabled_benign.json
+
+- rule: rules/defense_evasion/proc_creation_win_timestomp_via_powershell.yml
+  positive:
+    - tests/samples/timestomp_positive.json
+  negative:
+    - tests/samples/timestomp_benign.json
+
+- rule: rules/defense_evasion/proc_creation_win_rundll32_unusual_dll.yml
+  positive:
+    - tests/samples/rundll32_unusual_dll_positive.json
+  negative:
+    - tests/samples/rundll32_unusual_dll_benign.json
+
+- rule: rules/credential_access/proc_creation_win_lsass_memory_dump.yml
+  positive:
+    - tests/samples/lsass_dump_positive.json
+  negative:
+    - tests/samples/lsass_dump_benign.json
+
+- rule: rules/credential_access/proc_creation_win_mimikatz_command_line.yml
+  positive:
+    - tests/samples/mimikatz_command_line_positive.json
+  negative:
+    - tests/samples/mimikatz_command_line_benign.json
+
+- rule: rules/credential_access/proc_creation_win_ntds_dit_access.yml
+  positive:
+    - tests/samples/ntds_dit_access_positive.json
+  negative:
+    - tests/samples/ntds_dit_access_benign.json
+
+- rule: rules/discovery/proc_creation_win_net_user_enumeration.yml
+  positive:
+    - tests/samples/net_user_enumeration_positive.json
+  negative:
+    - tests/samples/net_user_enumeration_benign.json
+
+- rule: rules/discovery/proc_creation_win_systeminfo_execution.yml
+  positive:
+    - tests/samples/systeminfo_positive.json
+  negative:
+    - tests/samples/systeminfo_benign.json
+
+- rule: rules/privilege_escalation/proc_creation_win_uac_bypass_fodhelper.yml
+  positive:
+    - tests/samples/uac_bypass_fodhelper_positive.json
+  negative:
+    - tests/samples/uac_bypass_fodhelper_benign.json
+
+- rule: rules/lateral_movement/proc_creation_win_psexec_execution.yml
+  positive:
+    - tests/samples/psexec_execution_positive.json
+  negative:
+    - tests/samples/psexec_execution_benign.json
+
+- rule: rules/lateral_movement/proc_creation_win_wmi_remote_execution.yml
+  positive:
+    - tests/samples/wmi_remote_execution_positive.json
+  negative:
+    - tests/samples/wmi_remote_execution_benign.json
+
+- rule: rules/command_and_control/proc_creation_win_powershell_download_cradle.yml
+  positive:
+    - tests/samples/powershell_download_cradle_positive.json
+  negative:
+    - tests/samples/powershell_download_cradle_benign.json
