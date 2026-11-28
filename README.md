@@ -1,59 +1,169 @@
 # Detection-as-Code Pipeline
 
-> **Status:** In development
+![Detection Pipeline](https://github.com/rumaiiis/detection-as-code/actions/workflows/detection-pipeline.yml/badge.svg)
 
-A CI/CD pipeline that treats detection rules like software: every Sigma rule is validated, converted to multiple SIEM query languages and tested against real attack telemetry on every commit.
+> **Status:** Active
+
+A CI/CD pipeline that treats detection rules like software: every Sigma rule is validated, converted to multiple SIEM query languages, and tested against real attack telemetry on every commit.
 
 ## Overview
 
 Detection content often breaks silently: a field name changes, a rule stops matching, or a "fix" creates a flood of false positives. This project applies software engineering practice to detection engineering. Rules live in Git, changes go through automated checks, and a rule is only accepted if it fires on the attack it is meant to catch.
 
-## Objectives
+## Pipeline
 
-- Store detections as vendor-neutral Sigma rules under version control
-- Automatically lint and validate every rule on each push and pull request
-- Convert rules to Microsoft Sentinel (KQL), Splunk (SPL) and Elastic queries with pySigma
-- Test each rule against recorded Atomic Red Team telemetry, with a clear pass or fail result
-- Publish an up-to-date MITRE ATT&CK coverage report
-
-## Planned pipeline
+```mermaid
+graph LR
+    A[Push / PR] --> B[Lint]
+    B --> C[Test]
+    C --> D[Convert]
+    C --> E[Coverage Report]
+    D --> F["dist/ artefacts<br/>KQL | SPL | Lucene"]
+    E --> G["ATT&CK Navigator Layer<br/>+ Markdown Report"]
+```
 
 | Stage | What happens |
 | --- | --- |
-| Lint | Schema and style checks on every Sigma rule |
-| Convert | pySigma backends generate KQL, SPL and Elastic queries |
-| Test | Each rule runs against recorded attack log samples; a rule that does not fire fails the build |
-| Report | ATT&CK coverage matrix and test summary generated as build artefacts |
-| Release | Converted rule packs published for each supported SIEM |
+| **Lint** | YAML syntax validation and schema checks on every Sigma rule |
+| **Test** | Each rule runs against recorded Atomic Red Team log samples; a rule that does not fire fails the build |
+| **Convert** | pySigma backends generate KQL (Sentinel), SPL (Splunk), and Lucene (Elasticsearch) queries |
+| **Report** | ATT&CK coverage matrix and Navigator layer JSON generated as build artefacts |
 
-## Planned repository structure
+## Repository Structure
 
 ```
-rules/            Sigma rules grouped by ATT&CK tactic
-tests/samples/    Recorded Atomic Red Team telemetry used as test data
-tests/            Test runner and expected results
-pipelines/        pySigma conversion configuration
-.github/workflows CI workflows
-docs/             Coverage report and contribution guide
+rules/                   Sigma rules grouped by ATT&CK tactic
+  execution/             Process creation, script execution
+  persistence/           Scheduled tasks, registry, services, startup
+  privilege_escalation/  UAC bypass
+  defense_evasion/       Defender tampering, timestomping, LOLBins
+  credential_access/     LSASS dump, Mimikatz, NTDS.dit
+  discovery/             System and user enumeration
+  lateral_movement/      PsExec, WMI remote execution
+  command_and_control/   Download cradles
+tests/
+  samples/               Recorded Atomic Red Team telemetry (JSON events)
+  test_rules.py          Pytest test suite
+  sigma_matcher.py       Lightweight Sigma evaluation engine
+  conftest.py            Test fixtures and parametrization
+  rule_sample_map.yaml   Maps each rule to its positive and negative samples
+scripts/
+  convert_rules.py       pySigma conversion to KQL, SPL, Lucene
+  generate_attack_coverage.py  ATT&CK coverage report generator
+  lint_rules.py          Sigma rule linter and validator
+pipelines/               pySigma pipeline configuration (future)
+.github/workflows/       CI/CD workflow definitions
+docs/                    Rule-writing guide and contribution instructions
 ```
 
-## Tech stack
+## Rules
 
-Sigma, pySigma, Python, GitHub Actions, Atomic Red Team, MITRE ATT&CK, KQL, SPL
+20 Sigma detection rules covering 18 unique ATT&CK techniques across 8 tactics:
+
+| Technique | Rule | Level |
+|-----------|------|-------|
+| T1003.001 | LSASS Memory Dump via Procdump | critical |
+| T1003.001 | Mimikatz Command Line Indicators | critical |
+| T1003.003 | NTDS.dit Access via Ntdsutil or Volume Shadow Copy | high |
+| T1021.002 | PsExec Service Installation and Execution | medium |
+| T1047 | WMIC Remote Process Creation | medium |
+| T1047 | Remote Execution via WMI Provider Host | high |
+| T1053.005 | Scheduled Task Created via Schtasks | medium |
+| T1059.001 | PowerShell Encoded Command Execution | medium |
+| T1059.001 | PowerShell Download Cradle Detected | medium |
+| T1070.006 | Timestomping via PowerShell | high |
+| T1082 | System Information Discovery via Systeminfo | low |
+| T1087.001 | User and Group Enumeration via Net Commands | low |
+| T1105 | Certutil Used to Download File | high |
+| T1218.005 | Mshta Executing Script Content | high |
+| T1218.011 | Rundll32 Executing DLL from Suspicious Location | high |
+| T1543.003 | New Service Installed via sc.exe | medium |
+| T1547.001 | Registry Run Key Modification for Persistence | medium |
+| T1547.001 | Suspicious File Written to Startup Folder | high |
+| T1548.002 | UAC Bypass via Fodhelper | high |
+| T1562.001 | Windows Defender Real-Time Protection Disabled | high |
+
+## Running Locally
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+
+### Setup
+
+```bash
+git clone https://github.com/rumaiiis/detection-as-code.git
+cd detection-as-code
+python -m venv venv
+source venv/bin/activate    # Linux/macOS
+pip install -r requirements.txt
+```
+
+### Lint Rules
+
+```bash
+python scripts/lint_rules.py
+```
+
+### Run Tests
+
+```bash
+python -m pytest tests/test_rules.py -v
+```
+
+### Convert to SIEM Queries
+
+```bash
+python scripts/convert_rules.py
+```
+
+Converted queries are written to `dist/` with subdirectories for each SIEM:
+- `dist/sentinel_kql/` - Microsoft Sentinel (KQL)
+- `dist/splunk_spl/` - Splunk (SPL)
+- `dist/elasticsearch/` - Elasticsearch (Lucene)
+
+### Generate ATT&CK Coverage Report
+
+```bash
+python scripts/generate_attack_coverage.py
+```
+
+Outputs:
+- `dist/attack_coverage.md` - Markdown coverage table
+- `dist/attack_navigator_layer.json` - ATT&CK Navigator layer (import at [mitre-attack.github.io/attack-navigator](https://mitre-attack.github.io/attack-navigator/))
+
+## Tech Stack
+
+- **[Sigma](https://sigmahq.io/)** - Vendor-neutral detection rule format
+- **[pySigma](https://github.com/SigmaHQ/pySigma)** - Rule conversion framework
+- **[Atomic Red Team](https://github.com/redcanaryco/atomic-red-team)** - Attack simulation test library
+- **[MITRE ATT&CK](https://attack.mitre.org/)** - Threat framework for technique mapping
+- **GitHub Actions** - CI/CD pipeline
+- **pytest** - Test framework
 
 ## Roadmap
 
-- [ ] Repository structure and rule conventions
-- [ ] Lint and validation workflow
-- [ ] Multi-SIEM conversion
-- [ ] Test harness with recorded attack telemetry
-- [ ] ATT&CK coverage report
-- [ ] Contribution guide
+- [x] Repository structure and rule conventions
+- [x] Lint and validation workflow
+- [x] Multi-SIEM conversion (KQL, SPL, Lucene)
+- [x] Test harness with recorded attack telemetry
+- [x] ATT&CK coverage report
+- [x] Contribution guide
+- [ ] Additional rules (expand to 50+ techniques)
+- [ ] Custom pySigma pipeline configurations
+- [ ] Automated rule tuning from false positive feedback
 
-## Data and ethics
+## Contributing
 
-Test telemetry is generated in an isolated personal lab using publicly available Atomic Red Team tests. The repository contains no real organisational data, customer information or proprietary detection content.
+See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the contribution guide
+and [docs/rule-writing-guide.md](docs/rule-writing-guide.md) for rule
+authoring conventions.
+
+## Data and Ethics
+
+Test telemetry is generated in an isolated personal lab using publicly available Atomic Red Team tests. The repository contains no real organisational data, customer information, or proprietary detection content.
 
 ## Author
 
-**Rumais PP** · Cyber Threat Detection Engineer · [rumaiiis.github.io](https://rumaiiis.github.io) · [LinkedIn](https://www.linkedin.com/in/rumais-pp)
+**Rumais PP** - Cyber Threat Detection Engineer - [rumaiiis.github.io](https://rumaiiis.github.io) - [LinkedIn](https://www.linkedin.com/in/rumais-pp)
