@@ -10,11 +10,11 @@ references:
     - https://attack.mitre.org/techniques/T1059/001/
     - https://attack.mitre.org/techniques/T1105/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1059.001/T1059.001.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
-    - attack.command_and_control
+    - attack.command-and-control
     - attack.execution
     - attack.t1059.001
     - attack.t1105

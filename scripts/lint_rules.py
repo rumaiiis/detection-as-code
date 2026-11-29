@@ -56,7 +56,7 @@ def validate_tags(tags: list[str]) -> list[str]:
     """
     warnings: list[str] = []
     attack_pattern = re.compile(
-        r"^attack\.(t\d{4}(\.\d{3})?|[a-z_]+)$", re.IGNORECASE
+        r"^attack\.(t\d{4}(\.\d{3})?|[a-z]+(-[a-z]+)*)$", re.IGNORECASE
     )
     for tag in tags:
         if tag.startswith("attack.") and not attack_pattern.match(tag):

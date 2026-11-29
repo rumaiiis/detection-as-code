@@ -9,12 +9,11 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1548/002/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1548.002/T1548.002.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
-    - attack.privilege_escalation
-    - attack.defense_evasion
+    - attack.privilege-escalation
     - attack.t1548.002
 logsource:
     category: process_creation

@@ -8,9 +8,9 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1053/005/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1053.005/T1053.005.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
     - attack.persistence
     - attack.execution

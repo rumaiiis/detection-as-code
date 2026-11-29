@@ -60,7 +60,7 @@ Tags must follow the Sigma convention:
 
 ```yaml
 tags:
-    - attack.execution          # Tactic (lowercase, underscores)
+    - attack.execution          # Tactic (lowercase, hyphenated, e.g. attack.credential-access)
     - attack.t1059.001          # Technique or sub-technique (lowercase)
 ```
 

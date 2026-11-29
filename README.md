@@ -25,7 +25,7 @@ graph LR
 | Stage | What happens |
 | --- | --- |
 | **Lint** | YAML syntax validation and schema checks on every Sigma rule |
-| **Test** | Each rule runs against recorded Atomic Red Team log samples; a rule that does not fire fails the build |
+| **Test** | Each rule runs against synthetic log samples modelled on Atomic Red Team tests; a rule that does not fire fails the build |
 | **Convert** | pySigma backends generate KQL (Sentinel), SPL (Splunk), and Lucene (Elasticsearch) queries |
 | **Report** | ATT&CK coverage matrix and Navigator layer JSON generated as build artefacts |
 
@@ -42,7 +42,7 @@ rules/                   Sigma rules grouped by ATT&CK tactic
   lateral_movement/      PsExec, WMI remote execution
   command_and_control/   Download cradles
 tests/
-  samples/               Recorded Atomic Red Team telemetry (JSON events)
+  samples/               Synthetic events modelled on Atomic Red Team tests (JSON)
   test_rules.py          Pytest test suite
   sigma_matcher.py       Lightweight Sigma evaluation engine
   conftest.py            Test fixtures and parametrization
@@ -58,7 +58,7 @@ docs/                    Rule-writing guide and contribution instructions
 
 ## Rules
 
-20 Sigma detection rules covering 16 unique ATT&CK techniques across 8 tactics:
+20 Sigma detection rules tagged with 18 unique ATT&CK techniques across 9 tactics. Tags follow MITRE ATT&CK v20, where Defense Evasion is split into Stealth and Defense Impairment. The table lists the primary technique for each rule:
 
 | Technique | Rule | Level |
 |-----------|------|-------|
@@ -81,7 +81,7 @@ docs/                    Rule-writing guide and contribution instructions
 | T1547.001 | Registry Run Key Modification for Persistence | medium |
 | T1547.001 | Suspicious File Written to Startup Folder | high |
 | T1548.002 | UAC Bypass via Fodhelper | high |
-| T1562.001 | Windows Defender Real-Time Protection Disabled | high |
+| T1685 | Windows Defender Real-Time Protection Disabled | high |
 
 ## Running Locally
 
@@ -147,7 +147,7 @@ Outputs:
 - [x] Repository structure and rule conventions
 - [x] Lint and validation workflow
 - [x] Multi-SIEM conversion (KQL, SPL, Lucene)
-- [x] Test harness with recorded attack telemetry
+- [x] Test harness with synthetic attack telemetry
 - [x] ATT&CK coverage report
 - [x] Contribution guide
 - [ ] Additional rules (expand to 50+ techniques)
@@ -162,7 +162,7 @@ authoring conventions.
 
 ## Data and Ethics
 
-Test telemetry is generated in an isolated personal lab using publicly available Atomic Red Team tests. The repository contains no real organisational data, customer information, or proprietary detection content.
+Test samples are synthetic events modelled on publicly available Atomic Red Team tests, not captured from any real environment. The repository contains no real organisational data, customer information, or proprietary detection content.
 
 ## Author
 

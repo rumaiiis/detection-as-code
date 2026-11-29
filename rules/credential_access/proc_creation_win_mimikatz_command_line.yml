@@ -8,11 +8,11 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1003/001/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.001/T1003.001.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
-    - attack.credential_access
+    - attack.credential-access
     - attack.t1003.001
 logsource:
     category: process_creation

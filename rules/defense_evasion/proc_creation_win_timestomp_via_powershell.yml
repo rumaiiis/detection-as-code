@@ -8,11 +8,11 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1070/006/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1070.006/T1070.006.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1070.006
 logsource:
     category: process_creation

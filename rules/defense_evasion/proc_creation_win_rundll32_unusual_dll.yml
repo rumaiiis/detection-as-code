@@ -8,11 +8,11 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1218/011/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1218.011/T1218.011.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1218.011
 logsource:
     category: process_creation

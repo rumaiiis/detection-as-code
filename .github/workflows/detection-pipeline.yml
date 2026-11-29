@@ -22,32 +22,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install pySigma pyyaml
+        run: pip install -r requirements.txt
 
-      - name: Validate YAML syntax
-        run: |
-          python -c "
-          import sys, yaml
-          from pathlib import Path
-          errors = 0
-          for path in sorted(Path('rules').rglob('*.yml')):
-              try:
-                  with open(path) as f:
-                      rule = yaml.safe_load(f)
-                  # Check required fields
-                  required = ['title', 'id', 'status', 'logsource', 'detection', 'level']
-                  missing = [f for f in required if f not in rule]
-                  if missing:
-                      print(f'FAIL {path}: missing fields: {missing}')
-                      errors += 1
-                  else:
-                      print(f'OK   {path}')
-              except Exception as e:
-                  print(f'FAIL {path}: {e}')
-                  errors += 1
-          print(f'\n{errors} error(s) found')
-          sys.exit(1 if errors else 0)
-          "
+      - name: Lint rules (project conventions)
+        run: python scripts/lint_rules.py
+
+      - name: Validate rules (official sigma-cli)
+        run: sigma check rules
 
   test:
     name: Test Rules Against Samples
@@ -62,7 +43,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install pyyaml pytest
+        run: pip install -r requirements.txt
 
       - name: Run detection tests
         run: python -m pytest tests/test_rules.py -v
@@ -105,7 +86,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: pip install -r requirements.txt
 
       - name: Generate coverage report
         run: python scripts/generate_attack_coverage.py

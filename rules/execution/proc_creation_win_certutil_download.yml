@@ -8,12 +8,12 @@ description: |
 references:
     - https://attack.mitre.org/techniques/T1105/
     - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1105/T1105.md
-author: Detection-as-Code Project
-date: 2024/11/01
-modified: 2024/11/01
+author: Rumais PP
+date: 2026/11/29
+modified: 2026/11/29
 tags:
     - attack.execution
-    - attack.command_and_control
+    - attack.command-and-control
     - attack.t1105
 logsource:
     category: process_creation

@@ -29,7 +29,9 @@ TACTIC_MAP: dict[str, str] = {
     "execution": "Execution",
     "persistence": "Persistence",
     "privilege_escalation": "Privilege Escalation",
-    "defense_evasion": "Defense Evasion",
+    "stealth": "Stealth",
+    "defense_impairment": "Defense Impairment",
+    "defense_evasion": "Defense Evasion",  # pre-ATT&CK v18 name, kept for older rules
     "credential_access": "Credential Access",
     "discovery": "Discovery",
     "lateral_movement": "Lateral Movement",
@@ -97,7 +99,7 @@ def extract_tactics(tags: list[str]) -> list[str]:
     tactics: list[str] = []
     for tag in tags:
         if tag.startswith("attack.") and not technique_pattern.match(tag):
-            tactic_key = tag.replace("attack.", "")
+            tactic_key = tag.replace("attack.", "").replace("-", "_")
             display = TACTIC_MAP.get(tactic_key, tactic_key.replace("_", " ").title())
             if display not in tactics:
                 tactics.append(display)
