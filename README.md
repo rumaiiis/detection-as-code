@@ -1,6 +1,6 @@
 # Detection-as-Code Pipeline
 
-![Detection Pipeline](https://github.com/rumaiiis/detection-as-code/actions/workflows/detection-pipeline.yml/badge.svg)
+[![Detection Pipeline](https://github.com/rumaiiis/detection-as-code/actions/workflows/detection-pipeline.yml/badge.svg)](https://github.com/rumaiiis/detection-as-code/actions/workflows/detection-pipeline.yml)
 
 > **Status:** Active
 
@@ -58,7 +58,7 @@ docs/                    Rule-writing guide and contribution instructions
 
 ## Rules
 
-20 Sigma detection rules covering 18 unique ATT&CK techniques across 8 tactics:
+20 Sigma detection rules covering 16 unique ATT&CK techniques across 8 tactics:
 
 | Technique | Rule | Level |
 |-----------|------|-------|
