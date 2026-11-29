@@ -164,6 +164,12 @@ authoring conventions.
 
 Test samples are synthetic events modelled on publicly available Atomic Red Team tests, not captured from any real environment. The repository contains no real organisational data, customer information, or proprietary detection content.
 
+## See Also
+
+- [ai-agent-detection-pack](https://github.com/rumaiiis/ai-agent-detection-pack) -- Sigma rules for detecting LLM-driven offensive agents
+- [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) -- MITRE ATT&CK coverage mapping and gap analysis for Sentinel
+- [evtx-triage](https://github.com/rumaiiis/evtx-triage) -- DFIR triage tool for Windows event log analysis
+
 ## Author
 
 **Rumais PP** - Cyber Threat Detection Engineer - [rumaiiis.github.io](https://rumaiiis.github.io) - [LinkedIn](https://www.linkedin.com/in/rumais-pp)
