@@ -46,7 +46,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run detection tests
-        run: python -m pytest tests/test_rules.py -v
+        run: python -m pytest tests/ -v --cov=scripts --cov=tests --cov-report=term-missing
 
   convert:
     name: Convert to SIEM Queries

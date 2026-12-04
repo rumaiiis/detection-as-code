@@ -18,3 +18,4 @@ sigma-cli==3.1.0
 
 # Testing
 pytest==8.3.4
+pytest-cov==5.0.0
