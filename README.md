@@ -104,6 +104,7 @@ All test data is synthetic. No real org data or proprietary detection content.
 - [ai-agent-detection-pack](https://github.com/rumaiiis/ai-agent-detection-pack) -- Sigma rules for LLM-driven attack agents
 - [sigma-rule-generator](https://github.com/rumaiiis/sigma-rule-generator) -- auto-generate Sigma rules from event samples
 - [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) -- ATT&CK coverage mapping for Sentinel
+- [attack-simulation-framework](https://github.com/rumaiiis/attack-simulation-framework) -- validate detections with adversary emulation
 
 ## Author
 
