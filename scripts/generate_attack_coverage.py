@@ -332,6 +332,28 @@ def generate_html_dashboard(rules: list[dict[str, Any]]) -> str:
             f'{"..." if len(rule_names) > 3 else ""}</td></tr>\n'
         )
 
+    # Build technique detail rows with expandable rule lists
+    tech_detail_rows = ""
+    for tech_id in sorted(technique_rules.keys()):
+        rule_names = technique_rules[tech_id]
+        rule_list = "".join(
+            f'<div style="padding:2px 0;color:#8b949e;font-size:0.85rem">{n}</div>'
+            for n in rule_names
+        )
+        bar_w = min(200, len(rule_names) * 40)
+        tech_detail_rows += (
+            f'<tr class="sortable-row" data-tech="{tech_id}" '
+            f'data-count="{len(rule_names)}">'
+            f'<td style="font-family:monospace;color:#00ff88">{tech_id}</td>'
+            f'<td><div style="display:flex;align-items:center;gap:8px">'
+            f'<div style="background:#1a2f1a;border-radius:3px;height:12px;'
+            f'width:{bar_w}px;overflow:hidden">'
+            f'<div style="background:#00ff88;height:100%;width:100%;'
+            f'border-radius:3px"></div></div>'
+            f'<span>{len(rule_names)}</span></div></td>'
+            f'<td>{rule_list}</td></tr>\n'
+        )
+
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <title>Detection Coverage Dashboard</title>
@@ -343,8 +365,15 @@ body {{ background:var(--bg);color:var(--text);font-family:-apple-system,sans-se
 h1 {{ font-size:1.6rem;margin-bottom:0.3rem; }}
 h2 {{ font-size:1.2rem;margin:2rem 0 1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border); }}
 table {{ width:100%;border-collapse:collapse;margin:1rem 0; }}
-th,td {{ padding:0.5rem;text-align:left;border-bottom:1px solid var(--border); }}
-th {{ color:#8b949e;font-size:0.8rem;text-transform:uppercase; }}
+th,td {{ padding:0.5rem 0.6rem;text-align:left;border-bottom:1px solid var(--border); }}
+th {{ color:#8b949e;font-size:0.8rem;text-transform:uppercase;cursor:pointer;user-select:none; }}
+th:hover {{ color:#c8e6c9; }}
+th .sort-arrow {{ margin-left:4px;opacity:0.4; }}
+th.sorted .sort-arrow {{ opacity:1; }}
+.filter-bar {{ margin:1rem 0;display:flex;gap:0.5rem;align-items:center; }}
+.filter-bar input {{ background:#161b22;border:1px solid #30363d;border-radius:6px;padding:0.4rem 0.8rem;
+  color:#c8e6c9;font-size:0.9rem;width:260px;outline:none; }}
+.filter-bar input:focus {{ border-color:#00ff88; }}
 </style></head><body><div class="wrap">
 <h1>Detection-as-Code Coverage</h1>
 <p style="color:#8b949e;margin-bottom:2rem">{len(rules)} rules, {len(technique_rules)} techniques, {len(tactic_counts)} tactics</p>
@@ -356,11 +385,62 @@ th {{ color:#8b949e;font-size:0.8rem;text-transform:uppercase; }}
 <div style="display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0">{summary_cards}</div>
 
 <h2>Technique Coverage</h2>
-<table>
-<tr><th>Technique</th><th>Rules</th><th>Rule Names</th></tr>
-{tech_rows}
+<div class="filter-bar">
+  <input type="text" id="techFilter" placeholder="Filter by technique ID..." oninput="filterTable()">
+</div>
+<table id="techTable">
+<thead>
+<tr>
+  <th onclick="sortTable(0, 'str')" class="sorted">Technique <span class="sort-arrow">&#9650;</span></th>
+  <th onclick="sortTable(1, 'num')">Rules <span class="sort-arrow">&#9650;</span></th>
+  <th>Rule Names</th>
+</tr>
+</thead>
+<tbody>
+{tech_detail_rows}
+</tbody>
 </table>
-</div></body></html>"""
+</div>
+
+<script>
+function sortTable(col, type) {{
+  var table = document.getElementById('techTable');
+  var tbody = table.querySelector('tbody');
+  var rows = Array.from(tbody.querySelectorAll('tr'));
+  var ths = table.querySelectorAll('th');
+  var th = ths[col];
+  var asc = !th.classList.contains('asc');
+
+  ths.forEach(function(t) {{ t.classList.remove('sorted','asc','desc'); }});
+  th.classList.add('sorted', asc ? 'asc' : 'desc');
+  th.querySelector('.sort-arrow').innerHTML = asc ? '&#9650;' : '&#9660;';
+
+  rows.sort(function(a, b) {{
+    var va, vb;
+    if (type === 'num') {{
+      va = parseInt(a.getAttribute('data-count')) || 0;
+      vb = parseInt(b.getAttribute('data-count')) || 0;
+    }} else {{
+      va = a.getAttribute('data-tech') || '';
+      vb = b.getAttribute('data-tech') || '';
+    }}
+    if (va < vb) return asc ? -1 : 1;
+    if (va > vb) return asc ? 1 : -1;
+    return 0;
+  }});
+  rows.forEach(function(r) {{ tbody.appendChild(r); }});
+}}
+
+function filterTable() {{
+  var val = document.getElementById('techFilter').value.toUpperCase();
+  var rows = document.querySelectorAll('#techTable tbody tr');
+  rows.forEach(function(r) {{
+    var tech = r.getAttribute('data-tech') || '';
+    r.style.display = tech.toUpperCase().indexOf(val) >= 0 ? '' : 'none';
+  }});
+}}
+</script>
+</body></html>"""
 
 
 def main() -> int:

@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -118,7 +119,14 @@ def main() -> int:
         Exit code: 0 on success, 1 if any conversions failed.
     """
     parser = argparse.ArgumentParser(
-        description="Convert Sigma rules to SIEM queries"
+        description="Convert Sigma rules to SIEM queries",
+        epilog=(
+            "examples:\n"
+            "  python scripts/convert_rules.py\n"
+            "  python scripts/convert_rules.py --rules-dir custom/rules/\n"
+            "  python scripts/convert_rules.py --output-format json\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "--rules-dir",
@@ -131,6 +139,12 @@ def main() -> int:
         type=Path,
         default=Path("dist"),
         help="Output directory for converted queries (default: dist/)",
+    )
+    parser.add_argument(
+        "--output-format",
+        choices=["text", "json"],
+        default="text",
+        help="Output format for summary (default: text)",
     )
     args = parser.parse_args()
 
@@ -154,11 +168,11 @@ def main() -> int:
     print(f"Converting to: {', '.join(backends.keys())}")
     print()
 
+    json_results: list[dict[str, Any]] = []
+
     for rule_path in rule_files:
         rule_yaml = load_rule_yaml(rule_path)
-        # Extract the relative path from rules/ to preserve tactic subdirectories
         relative = rule_path.relative_to(rules_dir)
-        rule_stem = relative.with_suffix("")
 
         for backend_name, (backend, extension) in backends.items():
             query = convert_single_rule(rule_yaml, backend)
@@ -166,15 +180,38 @@ def main() -> int:
                 out_path = output_dir / backend_name / relative.with_suffix(extension)
                 write_query(out_path, query)
                 total_converted += 1
+                if args.output_format == "json":
+                    json_results.append({
+                        "rule": str(relative),
+                        "backend": backend_name,
+                        "status": "ok",
+                        "output": str(out_path),
+                    })
             else:
-                print(
-                    f"  FAILED: {rule_path.name} -> {backend_name}",
-                    file=sys.stderr,
-                )
+                if args.output_format == "text":
+                    print(
+                        f"  FAILED: {rule_path.name} -> {backend_name}",
+                        file=sys.stderr,
+                    )
+                else:
+                    json_results.append({
+                        "rule": str(relative),
+                        "backend": backend_name,
+                        "status": "failed",
+                    })
                 total_failed += 1
 
-    print(f"\nConversion complete: {total_converted} succeeded, {total_failed} failed")
-    print(f"Output written to: {output_dir}/")
+    if args.output_format == "json":
+        print(json.dumps({
+            "total_rules": len(rule_files),
+            "backends": list(backends.keys()),
+            "converted": total_converted,
+            "failed": total_failed,
+            "results": json_results,
+        }, indent=2))
+    else:
+        print(f"\nConversion complete: {total_converted} succeeded, {total_failed} failed")
+        print(f"Output written to: {output_dir}/")
 
     return 1 if total_failed > 0 else 0
 

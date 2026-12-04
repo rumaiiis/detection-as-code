@@ -130,13 +130,29 @@ def main() -> int:
         Exit code: 0 if all rules pass, 1 if any have issues.
     """
     import argparse
+    import json
 
-    parser = argparse.ArgumentParser(description="Lint Sigma rules")
+    parser = argparse.ArgumentParser(
+        description="Lint Sigma rules",
+        epilog=(
+            "examples:\n"
+            "  python scripts/lint_rules.py\n"
+            "  python scripts/lint_rules.py --rules-dir custom/rules/\n"
+            "  python scripts/lint_rules.py --output-format json\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument(
         "--rules-dir",
         type=Path,
         default=Path("rules"),
         help="Directory containing Sigma rules (default: rules/)",
+    )
+    parser.add_argument(
+        "--output-format",
+        choices=["text", "json"],
+        default="text",
+        help="Output format (default: text)",
     )
     args = parser.parse_args()
 
@@ -146,20 +162,36 @@ def main() -> int:
         return 1
 
     total_errors = 0
-    total_warnings = 0
+    json_results: list[dict[str, Any]] = []
 
     for path in rule_files:
         issues = lint_rule(path)
+        if args.output_format == "json":
+            json_results.append({
+                "path": str(path),
+                "status": "fail" if issues else "pass",
+                "issues": issues,
+            })
         if issues:
-            print(f"FAIL {path}")
-            for issue in issues:
-                print(f"     {issue}")
+            if args.output_format == "text":
+                print(f"FAIL {path}")
+                for issue in issues:
+                    print(f"     {issue}")
             total_errors += 1
         else:
-            print(f"OK   {path}")
+            if args.output_format == "text":
+                print(f"OK   {path}")
 
-    print(f"\nChecked {len(rule_files)} rules: "
-          f"{len(rule_files) - total_errors} passed, {total_errors} failed")
+    if args.output_format == "json":
+        print(json.dumps({
+            "total": len(rule_files),
+            "passed": len(rule_files) - total_errors,
+            "failed": total_errors,
+            "results": json_results,
+        }, indent=2))
+    else:
+        print(f"\nChecked {len(rule_files)} rules: "
+              f"{len(rule_files) - total_errors} passed, {total_errors} failed")
 
     return 1 if total_errors > 0 else 0
 
