@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/CONTRIBUTING/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/api/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/architecture/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/getting-started/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/rule-writing-guide/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://rumaiiis.github.io/detection-as-code/usage/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+</urlset>
