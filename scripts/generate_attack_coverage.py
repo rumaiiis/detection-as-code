@@ -251,6 +251,118 @@ def generate_navigator_layer(rules: list[dict[str, Any]]) -> dict[str, Any]:
     return layer
 
 
+def generate_html_dashboard(rules: list[dict[str, Any]]) -> str:
+    """Generate a visual HTML coverage dashboard with SVG heatmap."""
+    tactic_counts: dict[str, int] = {}
+    technique_rules: dict[str, list[str]] = {}
+    level_counts: dict[str, int] = {}
+
+    for rule in rules:
+        tags = rule.get("tags", [])
+        level = rule.get("level", "unknown")
+        level_counts[level] = level_counts.get(level, 0) + 1
+        for tactic in extract_tactics(tags):
+            tactic_counts[tactic] = tactic_counts.get(tactic, 0) + 1
+        for tech in extract_techniques(tags):
+            technique_rules.setdefault(tech, []).append(rule.get("title", ""))
+
+    ordered_tactics = [
+        "Reconnaissance", "Initial Access", "Execution", "Persistence",
+        "Privilege Escalation", "Defense Evasion", "Credential Access",
+        "Discovery", "Lateral Movement", "Collection",
+        "Command and Control", "Exfiltration", "Impact",
+    ]
+
+    cell_w, cell_h, gap = 80, 60, 4
+    cols = len(ordered_tactics)
+    heatmap_w = cols * (cell_w + gap) + 20
+    heatmap_h = cell_h + 50
+
+    max_count = max(tactic_counts.values()) if tactic_counts else 1
+    cells = []
+    x = 10
+    for tactic in ordered_tactics:
+        count = tactic_counts.get(tactic, 0)
+        intensity = count / max_count if max_count > 0 else 0
+        r = int(10 + intensity * 0)
+        g = int(15 + intensity * 240)
+        b = int(10 + intensity * 126)
+        color = f"#{r:02x}{g:02x}{b:02x}" if count > 0 else "#1a1f1a"
+        short = tactic.split()[-1] if len(tactic) > 10 else tactic
+        cells.append(
+            f'<rect x="{x}" y="5" width="{cell_w}" height="{cell_h}" '
+            f'rx="4" fill="{color}" stroke="#30363d" stroke-width="1"/>'
+            f'<text x="{x + cell_w // 2}" y="{cell_h // 2 + 2}" text-anchor="middle" '
+            f'font-family="monospace" font-size="18" font-weight="bold" fill="#e6edf3">'
+            f'{count}</text>'
+            f'<text x="{x + cell_w // 2}" y="{cell_h + 20}" text-anchor="middle" '
+            f'font-family="sans-serif" font-size="9" fill="#8b949e">{short}</text>'
+        )
+        x += cell_w + gap
+
+    heatmap_svg = (
+        f'<svg width="{heatmap_w}" height="{heatmap_h}" '
+        f'xmlns="http://www.w3.org/2000/svg">\n' + "\n".join(cells) + "\n</svg>"
+    )
+
+    level_colors = {
+        "critical": "#e74c3c", "high": "#e67e22",
+        "medium": "#f1c40f", "low": "#3498db",
+    }
+    summary_cards = ""
+    for level in ("critical", "high", "medium", "low"):
+        c = level_colors.get(level, "#666")
+        cnt = level_counts.get(level, 0)
+        summary_cards += (
+            f'<div style="background:#161b22;border:1px solid #30363d;border-radius:8px;'
+            f'padding:1rem 1.5rem;text-align:center;min-width:100px">'
+            f'<div style="font-size:2rem;font-weight:700;color:{c}">{cnt}</div>'
+            f'<div style="color:#8b949e;font-size:0.8rem;text-transform:uppercase">'
+            f'{level}</div></div>\n'
+        )
+
+    tech_rows = ""
+    for tech_id in sorted(technique_rules.keys()):
+        rule_names = technique_rules[tech_id]
+        tech_rows += (
+            f'<tr><td style="font-family:monospace;color:#00ff88">{tech_id}</td>'
+            f'<td>{len(rule_names)}</td>'
+            f'<td style="color:#8b949e;font-size:0.85rem">'
+            f'{"; ".join(rule_names[:3])}'
+            f'{"..." if len(rule_names) > 3 else ""}</td></tr>\n'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Detection Coverage Dashboard</title>
+<style>
+:root {{ --bg:#0a0f0a; --surface:#161b22; --border:#30363d; --text:#c8e6c9; }}
+* {{ margin:0;padding:0;box-sizing:border-box; }}
+body {{ background:var(--bg);color:var(--text);font-family:-apple-system,sans-serif;padding:2rem; }}
+.wrap {{ max-width:1200px;margin:0 auto; }}
+h1 {{ font-size:1.6rem;margin-bottom:0.3rem; }}
+h2 {{ font-size:1.2rem;margin:2rem 0 1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border); }}
+table {{ width:100%;border-collapse:collapse;margin:1rem 0; }}
+th,td {{ padding:0.5rem;text-align:left;border-bottom:1px solid var(--border); }}
+th {{ color:#8b949e;font-size:0.8rem;text-transform:uppercase; }}
+</style></head><body><div class="wrap">
+<h1>Detection-as-Code Coverage</h1>
+<p style="color:#8b949e;margin-bottom:2rem">{len(rules)} rules, {len(technique_rules)} techniques, {len(tactic_counts)} tactics</p>
+
+<h2>ATT&CK Tactic Heatmap</h2>
+<div style="overflow-x:auto;margin:1rem 0">{heatmap_svg}</div>
+
+<h2>Rule Severity Distribution</h2>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0">{summary_cards}</div>
+
+<h2>Technique Coverage</h2>
+<table>
+<tr><th>Technique</th><th>Rules</th><th>Rule Names</th></tr>
+{tech_rows}
+</table>
+</div></body></html>"""
+
+
 def main() -> int:
     """Generate ATT&CK coverage report and Navigator layer.
 
@@ -298,6 +410,12 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"Navigator layer written to: {layer_path}")
+
+    # Generate HTML visual dashboard
+    dashboard = generate_html_dashboard(rules)
+    html_path = args.output_dir / "coverage_dashboard.html"
+    html_path.write_text(dashboard, encoding="utf-8")
+    print(f"HTML dashboard written to: {html_path}")
 
     return 0
 
