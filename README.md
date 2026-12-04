@@ -44,6 +44,43 @@ python scripts/generate_attack_coverage.py      # ATT&CK coverage report
 
 Converted queries land in `dist/sentinel_kql/`, `dist/splunk_spl/`, `dist/elasticsearch/`. The Navigator layer goes to `dist/attack_navigator_layer.json`.
 
+## Sample output
+
+```text
+$ python scripts/lint_rules.py
+[+] Validating 20 rules...
+[+] rules/credential_access/lsass_memory_dump.yml          OK
+[+] rules/credential_access/ntds_dit_access.yml            OK
+[+] rules/execution/encoded_powershell.yml                 OK
+[+] rules/persistence/registry_run_keys.yml                OK
+[+] rules/lateral_movement/psexec_remote_exec.yml          OK
+... (15 more)
+[*] 20/20 rules passed validation
+
+$ python -m pytest tests/test_rules.py -v
+tests/test_rules.py::test_lsass_dump_procdump PASSED
+tests/test_rules.py::test_lsass_dump_mimikatz PASSED
+tests/test_rules.py::test_encoded_powershell PASSED
+tests/test_rules.py::test_psexec_service_install PASSED
+tests/test_rules.py::test_uac_bypass_fodhelper PASSED
+... (15 more)
+20 passed in 1.84s
+
+$ python scripts/convert_rules.py
+[+] Converting 20 rules to 3 backends...
+    sentinel_kql/   20 queries written
+    splunk_spl/     20 queries written
+    elasticsearch/  20 queries written
+[*] Done. Output in dist/
+
+$ python scripts/generate_attack_coverage.py
+[+] Techniques covered: 18/201 (8.9%)
+[+] Tactics covered:    9/14  (64.3%)
+[!] Priority gaps:      T1486 (Encryption), T1078 (Valid Accounts)
+[*] Navigator layer  -> dist/attack_navigator_layer.json
+[*] Coverage report  -> dist/coverage_report.html
+```
+
 ## Repo layout
 
 ```
