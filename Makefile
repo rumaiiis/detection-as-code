@@ -21,3 +21,9 @@ clean:
 
 docker:
 	docker build -t rumaiiis/detection-as-code .
+
+docs:
+	mkdocs serve
+
+docs-deploy:
+	mkdocs gh-deploy --force

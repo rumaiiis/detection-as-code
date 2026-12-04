@@ -2,7 +2,7 @@
 
 [![Pipeline](https://github.com/rumaiiis/detection-as-code/actions/workflows/detection-pipeline.yml/badge.svg)](https://github.com/rumaiiis/detection-as-code/actions/workflows/detection-pipeline.yml)
 
-![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square) [![Docs](https://img.shields.io/badge/docs-mkdocs-blue?style=flat-square)](https://rumaiiis.github.io/detection-as-code)
 
 Detection rules break silently. A field name changes upstream, a rule stops matching, someone "fixes" a threshold and creates a false-positive storm. Nobody notices until an incident gets missed.
 
