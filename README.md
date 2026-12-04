@@ -46,6 +46,14 @@ python scripts/generate_attack_coverage.py      # ATT&CK coverage report
 
 Converted queries land in `dist/sentinel_kql/`, `dist/splunk_spl/`, `dist/elasticsearch/`. The Navigator layer goes to `dist/attack_navigator_layer.json`.
 
+
+## Docker
+
+```bash
+docker build -t rumaiiis/detection-as-code .
+docker run --rm rumaiiis/detection-as-code
+```
+
 ## Sample output
 
 ```text
