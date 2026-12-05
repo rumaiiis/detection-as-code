@@ -8,7 +8,7 @@ pySigma-backend-elasticsearch==2.1.1
 
 # pySigma pipelines for field mapping
 pySigma-pipeline-sysmon==2.0.0
-pySigma-pipeline-windows==2.0.1
+pySigma-pipeline-windows==3.0.0
 
 # YAML parsing
 PyYAML==6.0.4
