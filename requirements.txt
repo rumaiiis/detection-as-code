@@ -1,5 +1,5 @@
 # Core Sigma library
-pySigma==1.5.1
+pySigma==2.2.0
 
 # pySigma backends for multi-SIEM conversion
 pySigma-backend-microsoft365defender==0.3.2
