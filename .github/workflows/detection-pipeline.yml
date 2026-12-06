@@ -67,7 +67,7 @@ jobs:
         run: python scripts/convert_rules.py
 
       - name: Upload converted queries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: siem-queries
           path: dist/
@@ -92,7 +92,7 @@ jobs:
         run: python scripts/generate_attack_coverage.py
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: attack-coverage
           path: |
